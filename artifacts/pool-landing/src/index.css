@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Montserrat', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-navy: hsl(var(--navy));
+  --color-navy-light: hsl(var(--navy-light));
+  --color-navy-dark: hsl(var(--navy-dark));
+  
+  --color-gold: hsl(var(--gold));
+  --color-gold-light: hsl(var(--gold-light));
+  --color-gold-dark: hsl(var(--gold-dark));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-border: hsl(var(--border));
+  --color-card: hsl(var(--card));
+}
+
+:root {
+  /* Off-white luxury background */
+  --background: 60 20% 98%; 
+  --foreground: 221 47% 15%;
+  
+  /* Navy Blue: #1B2A4A */
+  --navy: 221 47% 20%;
+  --navy-light: 221 35% 30%;
+  --navy-dark: 221 55% 12%;
+  
+  /* Gold/Amber: #C9A84C */
+  --gold: 44 55% 54%;
+  --gold-light: 44 65% 65%;
+  --gold-dark: 44 60% 40%;
+  
+  /* Aliases */
+  --primary: var(--gold);
+  --primary-foreground: 0 0% 100%;
+  
+  --muted: 60 10% 90%;
+  --muted-foreground: 221 20% 40%;
+  
+  --border: 44 30% 85%;
+  --card: 0 0% 100%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-gold/30 selection:text-navy-dark;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-semibold tracking-tight text-navy;
+  }
+}
+
+/* Custom Utilities for luxury feel */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-gradient-radial {
+    background-image: radial-gradient(var(--tw-gradient-stops));
+  }
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  .gold-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-dark via-gold to-gold-light;
+  }
+}

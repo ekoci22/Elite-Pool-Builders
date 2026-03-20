@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For premium smooth scroll animations and entry effects"
+  "react-hook-form": "For managing the lead capture form state"
+  "@hookform/resolvers": "For validating the lead capture form with Zod"
+  "zod": "For defining the lead capture form schema"
+
+images:
+  - path: "artifacts/pool-landing/public/images/navy-texture.png"
+    description: "Deep luxury navy blue abstract subtle grunge texture, high-end architectural feel"
+    aspect_ratio: "16:9"
+
+notes:
+  - "Landing page only. Lead capture form is purely frontend simulated with a success state."
+  - "Using a custom luxury color palette: Navy Blue (#1B2A4A) and Gold/Amber (#C9A84C)."
